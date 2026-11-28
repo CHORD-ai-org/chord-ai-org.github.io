@@ -72,3 +72,9 @@ served from a project subpath, set `base` in `astro.config.mjs` accordingly.
 ## License
 
 GPL-3.0 — see [LICENSE](./LICENSE).
+
+## GSC site
+
+The GSC website lives as a self-contained static page at `public/gsc/`. It keeps its own visual
+system (Geist, warm ivory, canvas context field) and is copied verbatim into `dist/gsc/` by
+Astro. Local preview: `npm run dev` → `/gsc/`. Production: `https://chord-ai-org.github.io/gsc/`.
