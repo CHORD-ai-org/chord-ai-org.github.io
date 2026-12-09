@@ -30,6 +30,8 @@ jobs:
           node-version: 22
           package-manager: npm
           path: .
+          # build only: the deploy step at the bottom owns publishing
+          deploy: false
 
       # /gsc/ is a hand-built static page: it has no build step, and the
       # artifact produced above only contains dist/. Pull it back down,
@@ -68,3 +70,7 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          # the default waits for the artifact to have been created by the
+          # "official" Pages build; we replaced the tarball ourselves
+          timeout: 1200000
