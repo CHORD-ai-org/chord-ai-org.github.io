@@ -43,18 +43,26 @@ jobs:
       - name: Unpack, add gsc/, repack
         run: |
           set -euo pipefail
+          find _built -maxdepth 3 -type f | head -20
+          ART=$(find _built -name 'artifact.tar*' -type f | head -1)
+          echo "artifact: $ART"
           mkdir -p _site
-          tar --no-same-owner -xzf _built/artifact.tar -C _site
-          if [ -d gsc ]; then cp -R gsc _site/gsc; fi
+          case "$ART" in
+            *.tar.gz|*.tgz) tar -xzf "$ART" -C _site ;;
+            *.tar)          tar -xf  "$ART" -C _site ;;
+            *)              echo "no tarball found"; exit 1 ;;
+          esac
+          cp -R gsc _site/gsc
           echo "--- site root"; ls -1 _site | head -20
           echo "--- gsc/"; ls -1 _site/gsc | head
-          tar --dereference --hard-dereference -czf _site/artifact.tar .
+          tar --dereference --hard-dereference -czf artifact.tar -C _site .
+          ls -la artifact.tar
 
       - name: Re-upload with gsc/
         uses: actions/upload-artifact@v4
         with:
           name: github-pages
-          path: _site/artifact.tar
+          path: artifact.tar
           overwrite: true
 
       - name: Deploy
