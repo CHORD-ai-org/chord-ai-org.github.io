@@ -24,19 +24,39 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Build site
+      - name: Build Astro site
         uses: withastro/action@v3
         with:
           node-version: 22
           package-manager: npm
+          path: .
 
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
+      # /gsc/ is a hand-built static page: it has no build step, and the
+      # artifact produced above only contains dist/. Pull it back down,
+      # fold gsc/ in, and re-upload so the deploy below ships both.
+      - name: Fetch the built artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          path: _built
+
+      - name: Unpack, add gsc/, repack
+        run: |
+          set -euo pipefail
+          mkdir -p _site
+          tar --no-same-owner -xzf _built/artifact.tar -C _site
+          if [ -d gsc ]; then cp -R gsc _site/gsc; fi
+          echo "--- site root"; ls -1 _site | head -20
+          echo "--- gsc/"; ls -1 _site/gsc | head
+          tar --dereference --hard-dereference -czf _site/artifact.tar .
+
+      - name: Re-upload with gsc/
+        uses: actions/upload-artifact@v4
+        with:
+          name: github-pages
+          path: _site/artifact.tar
+          overwrite: true
+
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
