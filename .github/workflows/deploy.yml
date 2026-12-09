@@ -24,53 +24,19 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Build Astro site
+      - name: Build site
         uses: withastro/action@v3
         with:
           node-version: 22
           package-manager: npm
-          path: .
-          # build only: the deploy step at the bottom owns publishing
-          deploy: false
 
-      # /gsc/ is a hand-built static page: it has no build step, and the
-      # artifact produced above only contains dist/. Pull it back down,
-      # fold gsc/ in, and re-upload so the deploy below ships both.
-      - name: Fetch the built artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: github-pages
-          path: _built
-
-      - name: Unpack, add gsc/, repack
-        run: |
-          set -euo pipefail
-          find _built -maxdepth 3 -type f | head -20
-          ART=$(find _built -name 'artifact.tar*' -type f | head -1)
-          echo "artifact: $ART"
-          mkdir -p _site
-          case "$ART" in
-            *.tar.gz|*.tgz) tar -xzf "$ART" -C _site ;;
-            *.tar)          tar -xf  "$ART" -C _site ;;
-            *)              echo "no tarball found"; exit 1 ;;
-          esac
-          cp -R gsc _site/gsc
-          echo "--- site root"; ls -1 _site | head -20
-          echo "--- gsc/"; ls -1 _site/gsc | head
-          tar --dereference --hard-dereference -czf artifact.tar -C _site .
-          ls -la artifact.tar
-
-      - name: Re-upload with gsc/
-        uses: actions/upload-artifact@v4
-        with:
-          name: github-pages
-          path: artifact.tar
-          overwrite: true
-
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
-        with:
-          # the default waits for the artifact to have been created by the
-          # "official" Pages build; we replaced the tarball ourselves
-          timeout: 1200000
