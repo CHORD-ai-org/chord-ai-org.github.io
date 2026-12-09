@@ -3,595 +3,501 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GSC — Global Shared Context</title>
-<meta name="description" content="GSC 是一层独立的 Context Infrastructure：把散落在对话、文档和项目里的信息，组织成一份持续存在、可被任何 Agent 读取的上下文。">
-<meta name="theme-color" content="#F8F8F5">
-<meta property="og:title" content="GSC — Global Shared Context">
-<meta property="og:description" content="AI 每次都在重新认识你。GSC 让它记住。">
+<title>GSC — 为人类与 Agent 构建 Context Infrastructure</title>
+<meta name="description" content="GSC 将分散在对话、文档、项目与应用中的信息，组织成持久、结构化、可共享的 Context，让信息能够被持续理解、检索和使用。">
+<meta name="theme-color" content="#1e1e1e">
+<meta property="og:title" content="GSC — Context Infrastructure for Humans and Agents">
+<meta property="og:description" content="Context 不应该随着对话结束而消失。GSC 为人类与 Agent 提供一层持久的 Context Foundation。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Source+Serif+4:opsz,wght@8..60,300..600&family=Noto+Serif+SC:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet">
+<link rel="canonical" href="https://gsc.chordai.it.com/">
+<link rel="alternate" hreflang="x-default" href="https://gsc.chordai.it.com/">
+<link rel="alternate" hreflang="zh-CN" href="https://gsc.chordai.it.com/">
+<link rel="alternate" hreflang="en" href="https://gsc.chordai.it.com/en/">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<a class="skip" href="#hero">跳到正文</a>
+<a class="skip" href="#main">跳到正文</a>
 
-<div class="progress" aria-hidden="true"><i id="progress-bar"></i></div>
-<canvas id="field" aria-hidden="true"></canvas>
+<div class="frame">
+  <div class="canvas">
 
-<header class="nav" id="nav">
-  <a class="brand" href="#hero" aria-label="GSC 首页">
-    <img src="assets/gsc-logo.svg" alt="GSC" class="brand-logo">
-    <span class="brand-sub mono">Global Shared Context</span>
-  </a>
-  <nav class="nav-links" aria-label="主导航">
-    <a href="#problem">问题</a>
-    <a href="#infrastructure">基础设施</a>
-    <a href="#experience">Agent</a>
-    <a href="#relay">接力</a>
-    <a href="#atlas">研究</a>
-  </nav>
-  <a class="nav-cta" href="#stack">开始使用 <span aria-hidden="true">↗</span></a>
-</header>
-
-<main id="top">
-
-  <!-- ───────────── 00 · HERO ───────────── -->
-  <section class="hero" id="hero" aria-labelledby="hero-title" data-section="00 / HERO">
-    <div class="hero-top mono">
-      <span>Context Infrastructure</span>
-      <span class="hero-top-mid">Preserve before interpreting</span>
-      <span>2026</span>
-    </div>
-
-    <div class="hero-body">
-      <div class="hero-main">
-        <h1 class="display" id="hero-title">
-          <span class="line"><span style="animation-delay:.05s">AI 每次都</span></span>
-          <span class="line"><span style="animation-delay:.16s">在重新认识你</span></span>
-        </h1>
-        <p class="hero-claim">
-          你需要的是科学家和秘书，<br>
-          而不是只会发散的通灵师。
-        </p>
-      </div>
-
-      <aside class="hero-side">
-        <p class="hero-lede">你说过的话、读过的材料、做过的决定，都在这里。换一个 Agent，它接着用。</p>
-        <div class="hero-actions">
-          <a class="btn btn-dark" href="#stack">开始使用 <span aria-hidden="true">↗</span></a>
-          <a class="link-arrow" href="#pivot">它怎么运转 <span aria-hidden="true">↓</span></a>
-        </div>
-      </aside>
-    </div>
-  </section>
-
-  <!-- ───────────── 01 · 统领全局 ───────────── -->
-  <section class="statement sheet" id="lead" aria-labelledby="lead-title" data-section="01 / THE FIELD">
-    <div class="statement-top mono">
-      <span>01 — 统领</span>
-      <span class="statement-mark">Context Field</span>
-    </div>
-    <h2 class="statement-type" id="lead-title">在这里<br>统领全局</h2>
-    <div class="statement-foot">
-      <p class="statement-sub">所以，我们推出了 <em>Global Shared Context</em></p>
-      <p class="statement-lede">GSC 不替你聊天。它把你说过的话、读过的材料、做过的决定留下来，下一个 Agent 直接拿去用。</p>
-    </div>
-  </section>
-
-  <!-- ───────────── 四态场 ───────────── -->
-  <section class="pivot sheet" id="pivot" aria-labelledby="pivot-title" data-section="02 / CONTEXT FIELD">
-    <header class="pivot-head pivot-head--compact">
-      <p class="eyebrow">The Field / 四种状态</p>
-      <h2 class="pivot-title" id="pivot-title">碎片先归位，<br>关系才看得见。</h2>
+    <header class="nav" id="nav">
+      <a class="brand" href="#top" aria-label="GSC 首页">
+        <img src="assets/gsc-logo.svg" alt="GSC" class="brand-logo">
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#problem">为什么需要</a>
+        <a href="#infra">基础设施</a>
+        <a href="#value">为什么重要</a>
+        <a href="#how">如何运作</a>
+        <a href="#where">工作空间</a>
+        <a href="#who">接入</a>
+      </nav>
+      <a class="lang" href="en/" hreflang="en" lang="en">EN</a>
+      <a class="btn btn--ghost btn--sm" href="#close">开始使用</a>
     </header>
 
-    <div class="pivot-stage">
-      <div class="stage">
-        <canvas id="pivot-field" aria-hidden="true"></canvas>
-      </div>
+    <main id="main">
 
-      <ol class="pivot-steps" id="pivot-steps">
-        <li class="is-active">
-          <span class="step-n mono">01</span>
-          <h3>最初出现分散的信息碎片。</h3>
-          <p>会话、文档、网页、代码。每一块都带着自己的来源，互不相识。</p>
-        </li>
-        <li>
-          <span class="step-n mono">02</span>
-          <h3>信息逐渐形成结构。</h3>
-          <p>同一件事的材料被归到一处。原文保留，结构独立于任何模型。</p>
-        </li>
-        <li>
-          <span class="step-n mono">03</span>
-          <h3>结构之间出现关联。</h3>
-          <p>发现连上问题，决策连上来源，项目连上它走过的每一步。</p>
-        </li>
-        <li>
-          <span class="step-n mono">04</span>
-          <h3>最终形成一个完整的 Context Field。</h3>
-          <p>任何 Agent 在授权范围内读到的，是同一份上下文，而不是各自的副本。</p>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- ───────────── PAGE PREVIEW ───────────── -->
-  <section class="preview sheet" id="preview" aria-labelledby="preview-title" data-section="01 / PREVIEW">
-    <div class="preview-head">
-      <p class="eyebrow">Page Preview / 产品界面</p>
-      <h2 id="preview-title">同一份材料，<br>四个面。</h2>
-    </div>
-
-    <div class="panel">
-      <div class="panel-bar">
-        <span class="mono">gsc / workspace</span>
-        <span class="mono panel-bar-right">preview</span>
-      </div>
-
-      <div class="tabs" role="tablist" aria-label="产品预览">
-        <button type="button" role="tab" id="tab-sources" aria-controls="panel-sources" aria-selected="true" data-tab="sources">资料 <span class="mono">Sources</span></button>
-        <button type="button" role="tab" id="tab-contexts" aria-controls="panel-contexts" aria-selected="false" tabindex="-1" data-tab="contexts">上下文 <span class="mono">Contexts</span></button>
-        <button type="button" role="tab" id="tab-clusters" aria-controls="panel-clusters" aria-selected="false" tabindex="-1" data-tab="clusters">关系组 <span class="mono">Clusters</span></button>
-        <button type="button" role="tab" id="tab-access" aria-controls="panel-access" aria-selected="false" tabindex="-1" data-tab="access">Agent Access</button>
-      </div>
-
-      <div class="panel-body">
-        <div class="tabpane" role="tabpanel" id="panel-sources" aria-labelledby="tab-sources">
-          <div class="rows-head mono"><span>类型 / 标题</span><span>规模</span><span>同步</span></div>
-          <ul class="rows">
-            <li><span class="tag mono">raw.chat</span><span class="row-title">WorkBuddy · GSC 官网重构</span><span class="row-meta mono">32 块</span><span class="row-time mono">今天 01:08</span></li>
-            <li><span class="tag mono">raw.file</span><span class="row-title">GSC 新官网的规划.md</span><span class="row-meta mono">9 块</span><span class="row-time mono">今天 00:59</span></li>
-            <li><span class="tag mono">raw.note</span><span class="row-title">产品定位 · 第二次访谈</span><span class="row-meta mono">18 块</span><span class="row-time mono">12 分钟前</span></li>
-            <li><span class="tag mono">raw.web</span><span class="row-title">Context Engineering: 一份综述</span><span class="row-meta mono">64 块</span><span class="row-time mono">2 小时前</span></li>
-            <li><span class="tag mono">raw.folder</span><span class="row-title">lemma-ai / 后端</span><span class="row-meta mono">1,204 块</span><span class="row-time mono">昨天</span></li>
-            <li><span class="tag mono">raw.file</span><span class="row-title">DECISION_LOG.md</span><span class="row-meta mono">128 条</span><span class="row-time mono">3 天前</span></li>
-          </ul>
+      <!-- ─────────── A · 首屏 ─────────── -->
+      <section class="hero" id="top">
+        <p class="eyebrow">GSC · Global Shared Context</p>
+        <h1 class="hero-title">让 Context，<br>成为一种基础设施。</h1>
+        <p class="hero-sub">信息不应该困在不同的对话、工具和 Agent 里。<br>GSC 把它们组织成一层持久、结构化的 Context Foundation，让不同系统能在授权范围内使用同一份上下文。</p>
+        <div class="hero-actions">
+          <a class="btn btn--solid" href="#close">开始使用 <span aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="#how">了解它如何运作</a>
         </div>
 
-        <div class="tabpane" role="tabpanel" id="panel-contexts" aria-labelledby="tab-contexts" hidden>
-          <div class="rows-head mono"><span>上下文 / 成员</span><span>覆盖</span><span>状态</span></div>
-          <ul class="rows rows--contexts">
-            <li>
-              <span class="row-title">Lemma 学习产品</span>
-              <span class="cov"><i style="--cov:71%"></i></span>
-              <span class="row-time mono">42 条 · 8 源</span>
-            </li>
-            <li>
-              <span class="row-title">GSC 信息模型</span>
-              <span class="cov"><i style="--cov:86%"></i></span>
-              <span class="row-time mono">28 条 · 5 源</span>
-            </li>
-            <li>
-              <span class="row-title">CHORD 身份体系</span>
-              <span class="cov"><i style="--cov:54%"></i></span>
-              <span class="row-time mono">15 条 · 4 源</span>
-            </li>
-          </ul>
-        </div>
+        <div class="stage" id="stage">
+          <div class="stage-light" aria-hidden="true"></div>
 
-        <div class="tabpane" role="tabpanel" id="panel-clusters" aria-labelledby="tab-clusters" hidden>
-          <div class="cluster-grid">
-            <article><span class="status status--validating mono">Validating</span><h4>Context Field</h4><p class="mono">12 条信息 · 3 个上游</p></article>
-            <article><span class="status status--investigating mono">Investigating</span><h4>Agent Memory</h4><p class="mono">9 条信息 · 2 个上游</p></article>
-            <article><span class="status status--experimenting mono">Experimenting</span><h4>Human–Agent Handoff</h4><p class="mono">11 条信息 · 4 个上游</p></article>
-            <article><span class="status status--established mono">Established</span><h4>Information Provenance</h4><p class="mono">15 条信息 · 6 个上游</p></article>
+          <div class="stage-rig" id="stage-rig">
+            <figure class="hero-window" id="hero-window">
+              <div class="bezel">
+                <div class="chrome">
+                  <i></i><i></i><i></i>
+                  <span class="mono chrome-title">GSC · Context Workspace</span>
+                </div>
+                <div class="screen">
+                  <img src="assets/product/02-overview.png" alt="GSC 工作台界面：入口、最近材料与待确认项" width="2068" height="1366">
+                </div>
+                <span class="sheen" aria-hidden="true"></span>
+                <span class="sheen sheen--hover" aria-hidden="true"></span>
+              </div>
+            </figure>
           </div>
         </div>
 
-        <div class="tabpane tabpane--access" role="tabpanel" id="panel-access" aria-labelledby="tab-access" hidden>
-          <div class="access-left">
-            <div class="token-row">
-              <span class="mono">token</span><code>gsc_pat_••••••••••</code>
-              <span class="mono scope">gsc.read · gsc.propose</span>
+        <div class="trust">
+          <p class="trust-line">一份 Context Foundation，连接多个系统。</p>
+          <ul class="trust-logos">
+            <li>Codex</li>
+            <li>opencode</li>
+            <li>WorkBuddy</li>
+            <li>Claude Code</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ─────────── B · 问题 ─────────── -->
+      <section class="section" id="problem">
+        <header class="section-head">
+          <p class="eyebrow">01 / THE PROBLEM</p>
+          <h2 class="h2">信息在不断积累，<br>Context 却没有留下来。</h2>
+        </header>
+
+        <p class="lede">你的项目、判断、偏好和工作记录，分散在不同的应用与 Agent 里。每个系统只拿得到一部分，却没有一个共同的基础把它们组织起来。</p>
+
+        <ol class="drift">
+          <li>
+            <span class="drift-i mono">01</span>
+            <span class="drift-n">第一次 · First Session</span>
+            <p class="drift-d">一个决定被做出。</p>
+          </li>
+          <li>
+            <span class="drift-i mono">02</span>
+            <span class="drift-n">换了个工具 · Another Tool</span>
+            <p class="drift-d">同一件事，又要重新解释一遍。</p>
+          </li>
+          <li class="is-lost">
+            <span class="drift-i mono">03</span>
+            <span class="drift-n">更久之后 · Later</span>
+            <p class="drift-d">当初的理由，已经找不到了。</p>
+          </li>
+        </ol>
+
+        <p class="section-note">问题不在于信息不够多，而在于缺少组织信息的基础。</p>
+      </section>
+
+      <!-- ─────────── C · 它是什么 ─────────── -->
+      <section class="section" id="what">
+        <header class="section-head">
+          <p class="eyebrow">02 / WHAT IT IS</p>
+          <h2 class="h2">不是另一份记忆。<br>是一层 Context Foundation。</h2>
+        </header>
+
+        <p class="lede">它把信息组织成 Context，连上关系，留下来源，再按需交给不同应用与 Agent。Context 不再属于某一次对话，而成为可以一直维护和复用的基础。</p>
+
+        <ul class="principles">
+          <li>
+            <span class="pr-i mono">01</span>
+            <p class="pr-en">Persistent</p>
+            <h3 class="pr-t">持续存在</h3>
+            <p class="pr-d">Context 不随对话结束而消失。信息可以被持续积累、更新和重新使用。</p>
+          </li>
+          <li>
+            <span class="pr-i mono">02</span>
+            <p class="pr-en">Structured</p>
+            <h3 class="pr-t">有组织的结构</h3>
+            <p class="pr-d">信息之间的关系、来源和归属都应该能够被理解，而不是堆成一份无法管理的记录。</p>
+          </li>
+          <li>
+            <span class="pr-i mono">03</span>
+            <p class="pr-en">Shared</p>
+            <h3 class="pr-t">跨系统共享</h3>
+            <p class="pr-d">不同 Agent 可以访问同一层 Context Foundation，而不必各自维护互不相通的信息。</p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ─────────── D · 基础设施 ─────────── -->
+      <section class="section" id="infra">
+        <header class="section-head">
+          <p class="eyebrow">03 / THE INFRASTRUCTURE</p>
+          <h2 class="h2">从信息，到 Context，<br>再到 Shared Intelligence。</h2>
+        </header>
+
+        <p class="lede">信息进入、Context 成型、模型理解、Agent 使用：四层各有职责，共用同一套基础。</p>
+
+        <p class="system-path mono">Information <i aria-hidden="true">→</i> Context Foundation <i aria-hidden="true">→</i> Personal Model <i aria-hidden="true">→</i> <b>Shared Intelligence</b></p>
+
+        <div class="system" id="system">
+          <div class="stack-col">
+          <div class="stack" role="tablist" aria-orientation="vertical" aria-label="基础设施的四层">
+            <button type="button" class="layer layer--agents" role="tab" id="t-agents" aria-controls="p-agents" aria-selected="true" data-layer="agents">
+              <span class="layer-i mono">03</span>
+              <span class="layer-n">Agent Network</span>
+              <span class="layer-d">授权范围内使用同一层 Context</span>
+            </button>
+            <button type="button" class="layer layer--model" role="tab" id="t-model" aria-controls="p-model" aria-selected="false" data-layer="model">
+              <span class="layer-i mono">02</span>
+              <span class="layer-n">Personal Model</span>
+              <span class="layer-d">兴趣 · 目标 · 偏好 · 背景 · 工作方式</span>
+            </button>
+            <button type="button" class="layer layer--base" role="tab" id="t-base" aria-controls="p-base" aria-selected="false" data-layer="base">
+              <span class="layer-i mono">01</span>
+              <span class="layer-n">Context Foundation</span>
+              <span class="layer-d">采集 · 组织 · 关联 · 来源追溯 · 检索 · 权限</span>
+            </button>
+
+            <div class="stack-in">
+              <button type="button" class="layer layer--info" role="tab" id="t-info" aria-controls="p-info" aria-selected="false" data-layer="info">
+                <span class="layer-i mono">00</span>
+                <span class="layer-n">Information Sources</span>
+                <span class="layer-d">对话 · 文档 · 代码 · 网页 · 笔记</span>
+              </button>
             </div>
-            <p class="access-desc">配置写进宿主，重启就能用。没有账号，也没有插件市场。</p>
           </div>
-          <div class="access-right">
-            <p class="mono access-label">11 tools</p>
-            <ul class="tool-list mono">
-              <li>gsc_search</li><li>gsc_get_chunk</li><li>gsc_list_chunks</li>
-              <li>gsc_browse_clusters</li><li>gsc_get_cluster</li><li>gsc_browse_contexts</li>
-              <li>gsc_get_context</li><li>gsc_get_user_profile</li><li>gsc_watch_changes</li>
-              <li>gsc_draft_brief</li><li class="is-write">gsc_propose</li>
+          <p class="stack-foot mono">一层共享的基础，不是又一个孤立的数据库 · 概念示意</p>
+          </div>
+
+          <div class="layer-deck">
+            <article class="sheet" id="p-agents" role="tabpanel" aria-labelledby="t-agents">
+              <p class="sheet-k mono">03 / AGENT NETWORK</p>
+              <p class="sheet-lead">让不同 Agent 建立在共同的 Context 之上。</p>
+              <p class="sheet-body">Agent 不必各自维护孤立的信息。它们可以在权限范围内访问同一份基础 Context，并把工作延续到不同的系统中。</p>
+            </article>
+
+            <article class="sheet" id="p-model" role="tabpanel" aria-labelledby="t-model" hidden>
+              <p class="sheet-k mono">02 / PERSONAL MODEL</p>
+              <p class="sheet-lead">理解应该建立在 Context 之上。</p>
+              <p class="sheet-body">个人模型不是预先定义的用户标签。它从长期积累的信息里逐步形成；每一项理解都应该能回到它的依据，并允许你修正。</p>
+            </article>
+
+            <article class="sheet" id="p-base" role="tabpanel" aria-labelledby="t-base" hidden>
+              <p class="sheet-k mono">01 / CONTEXT FOUNDATION</p>
+              <p class="sheet-lead">把信息组织成可以使用的结构。</p>
+              <p class="sheet-body">GSC 把不同来源的信息组织起来，建立 Context、关系与来源记录，让信息可以被检索、追溯和复用。</p>
+            </article>
+
+            <article class="sheet" id="p-info" role="tabpanel" aria-labelledby="t-info" hidden>
+              <p class="sheet-k mono">00 / INFORMATION SOURCES</p>
+              <p class="sheet-lead">信息来自你已经在用的地方。</p>
+              <ul class="sheet-tags">
+                <li>对话</li><li>文档</li><li>代码</li><li>网页</li><li>笔记</li>
+              </ul>
+              <p class="sheet-body">GSC 只负责引入与留痕，不改变原始记录；每条都保留它来自哪里。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ─────────── E · 为什么值得存在 ─────────── -->
+      <section class="section" id="value">
+        <header class="section-head">
+          <p class="eyebrow">04 / WHY IT MATTERS</p>
+          <h2 class="h2">让人和 Agent<br>不必永远从零开始。</h2>
+        </header>
+
+        <p class="lede">GSC 的价值不在少忘一点，而在让人和 Agent 能做成过去做不成的事。</p>
+
+        <div class="compare">
+          <div class="cmp cmp--without">
+            <p class="cmp-k mono">Without GSC</p>
+            <ul class="ech">
+              <li><span class="ech-n mono">A</span>自己的 Context Window</li>
+              <li><span class="ech-n mono">B</span>自己的 Context Window</li>
+              <li><span class="ech-n mono">C</span>自己的 Context Window</li>
             </ul>
+            <p class="cmp-d">各自的信息、各自的记忆。能力不弱，但很难攒下来。</p>
           </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- ───────────── 01 · THE PROBLEM ───────────── -->
-  <section class="chapter chapter--problem sheet" id="problem" aria-labelledby="problem-title" data-section="01 / THE PROBLEM" data-dark="true">
-    <div class="shards" aria-hidden="true">
-      <div class="shard-layer" data-depth="0"></div>
-      <div class="shard-layer" data-depth="1"></div>
-      <div class="shard-layer" data-depth="2"></div>
-    </div>
-    <div class="chapter-inner">
-      <p class="chapter-index mono">01 — The Problem</p>
-      <h2 id="problem-title" class="chapter-title">AI keeps<br>starting over.</h2>
-      <div class="chapter-copy">
-        <p class="zh">每一次新的对话，每一个新的 Agent，都在重新理解一个已经存在的人和世界。</p>
-        <p class="body">你把同一段背景解释了三十遍。换个模型，从零开始；开个新会话，再来一遍。信息没有消失——它只是从来没有被留下来。</p>
-        <p class="chapter-note mono">不是模型的问题 · 是记忆的位置错了</p>
-      </div>
-    </div>
-  </section>
+          <div class="cmp-arrow mono" aria-hidden="true">→</div>
 
-  <!-- ───────────── 02 · THE IDEA ───────────── -->
-  <section class="chapter chapter--idea sheet" id="idea" aria-labelledby="idea-title" data-section="02 / THE IDEA">
-    <div class="chapter-inner">
-      <p class="chapter-index mono">02 — The Idea</p>
-      <div class="idea-grid">
-        <div class="idea-copy">
-          <h2 id="idea-title" class="chapter-title">What if context<br>could outlive<br>conversations?</h2>
-          <p class="zh">如果人的信息、知识、项目和历史能够持续存在，并形成可以被理解的结构呢？</p>
-          <p class="body">不用把它塞进更长的系统提示，也不用翻聊天记录。上下文放在外面，随时能取；换掉工具，它还在。</p>
-        </div>
-        <figure class="idea-figure" aria-hidden="true">
-          <svg viewBox="0 0 760 520" fill="none" class="structure-svg">
-            <text x="16" y="26" class="svg-label">FRAGMENTS / 未组织</text>
-            <text x="430" y="26" class="svg-label">STRUCTURE / 已命名</text>
-            <path d="M376 44V480" stroke="#DEDED7" stroke-width="1" stroke-dasharray="2 6"/>
-
-            <g class="drift" stroke="#D6D6CF" stroke-width="1" fill="#FCFCFA">
-              <rect x="24" y="64" width="54" height="36" transform="rotate(-13 51 82)"/>
-              <rect x="104" y="58" width="54" height="36" transform="rotate(7 131 76)"/>
-              <rect x="182" y="74" width="54" height="36" transform="rotate(-6 209 92)"/>
-              <rect x="256" y="52" width="54" height="36" transform="rotate(12 283 70)"/>
-              <rect x="40" y="150" width="54" height="36" transform="rotate(9 67 168)"/>
-              <rect x="140" y="142" width="54" height="36" transform="rotate(-11 167 160)"/>
-              <rect x="236" y="156" width="54" height="36" transform="rotate(4 263 174)"/>
-              <rect x="28" y="246" width="54" height="36" transform="rotate(-8 55 264)"/>
-              <rect x="112" y="248" width="54" height="36" transform="rotate(14 139 266)"/>
-              <rect x="204" y="262" width="54" height="36" transform="rotate(-4 231 280)"/>
-              <rect x="56" y="344" width="54" height="36" transform="rotate(6 83 362)" class="tile-accent"/>
-              <rect x="166" y="352" width="54" height="36" transform="rotate(-10 193 370)"/>
-              <rect x="246" y="352" width="54" height="36" transform="rotate(9 273 370)"/>
-            </g>
-
-            <g class="tiles" stroke="#D8D8D2">
-              <rect x="430" y="90" width="90" height="70" fill="#FFFFFF"/>
-              <rect x="530" y="90" width="90" height="70" fill="#F1F1ED"/>
-              <rect x="630" y="90" width="90" height="70" fill="#FFFFFF"/>
-              <rect x="430" y="170" width="90" height="70" fill="#F1F1ED"/>
-              <rect x="530" y="170" width="90" height="70" fill="#FFFFFF"/>
-              <rect x="630" y="170" width="90" height="70" fill="#FFFFFF"/>
-              <rect x="430" y="250" width="90" height="70" fill="#FFFFFF"/>
-              <rect x="530" y="250" width="90" height="70" fill="#FFFFFF"/>
-              <rect x="630" y="250" width="90" height="70" fill="#F1F1ED"/>
-              <rect x="430" y="330" width="90" height="70" fill="#FFFFFF"/>
-              <rect x="530" y="330" width="90" height="70" fill="#536FE8" stroke="#536FE8"/>
-              <rect x="630" y="330" width="90" height="70" fill="#FFFFFF"/>
-            </g>
-
-            <g class="links" stroke="#C6C6BE" stroke-width="1" stroke-dasharray="2 5">
-              <path d="M51 82 C220 82 300 125 475 125"/>
-              <path d="M263 174 C400 174 560 285 675 285"/>
-              <path d="M193 370 C300 370 380 365 475 365"/>
-            </g>
-            <path class="link-accent" d="M83 362 C240 362 380 400 575 365" stroke="#536FE8" stroke-width="1"/>
-
-            <g class="nodes" fill="#171717">
-              <circle cx="51" cy="82" r="2.5"/><circle cx="263" cy="174" r="2.5"/>
-              <circle cx="193" cy="370" r="2.5"/><circle cx="83" cy="362" r="2.5" fill="#536FE8"/>
-              <circle cx="475" cy="125" r="2.5"/><circle cx="675" cy="285" r="2.5"/>
-              <circle cx="475" cy="365" r="2.5"/><circle cx="575" cy="365" r="2.5" fill="#536FE8"/>
-            </g>
-            <text x="16" y="500" class="svg-label">同一批信息 · 原文不变</text>
-            <text x="430" y="500" class="svg-label">位置变了 · 关系出现了</text>
-            <text x="575" y="322" class="svg-label svg-label--light" text-anchor="middle">ANCHOR</text>
-          </svg>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- ───────────── 03 · THE INFRASTRUCTURE ───────────── -->
-  <section class="chapter chapter--infra sheet" id="infrastructure" aria-labelledby="infra-title" data-section="03 / INFRASTRUCTURE">
-    <div class="chapter-inner">
-      <p class="chapter-index mono">03 — The Infrastructure</p>
-      <div class="infra-grid">
-        <div class="infra-copy">
-          <h2 id="infra-title" class="chapter-title">Introducing GSC.</h2>
-          <p class="zh">一个独立的 Context Infrastructure，让信息能够被组织、检索、共享和持续演化。</p>
-          <p class="body">原文保留，来源可追。结构化以提案的方式发生——机器提议，人确认。任何 Agent 走同一套读写契约接进来，而不是各自复制一份记忆。</p>
-          <ul class="spec-list mono">
-            <li><span>01</span>Local-first</li>
-            <li><span>02</span>Proposal-based</li>
-            <li><span>03</span>Model-agnostic</li>
-            <li><span>04</span>11 agent tools</li>
-          </ul>
-        </div>
-        <div class="mesh-wrap" aria-hidden="true">
-          <canvas id="mesh"></canvas>
-          <span class="mesh-label mono">CONTEXT FIELD / 03</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ───────────── 04 · THE EXPERIENCE ───────────── -->
-  <section class="chapter chapter--experience sheet" id="experience" aria-labelledby="exp-title" data-section="04 / THE EXPERIENCE">
-    <div class="chapter-inner">
-      <p class="chapter-index mono">04 — The Experience</p>
-      <div class="exp-head">
-        <h2 id="exp-title" class="chapter-title">One context.<br>Different agents.</h2>
-        <div class="exp-copy">
-          <p class="zh">不同 Agent 能够在授权范围内使用共同的 Context，延续彼此的工作。</p>
-          <p class="body">研究 Agent 把论文和出处留在项目里。规划 Agent 打开就看到，接着写路线。编码 Agent 再打开，先看路线和已经踩过的坑。</p>
-        </div>
-      </div>
-
-      <div class="agent-graph">
-        <div class="agent-column">
-          <div class="agent-row">
-            <span class="agent-logo agent-logo--codex"><img src="assets/logos/openai.svg" alt=""></span>
-            <div><strong>Codex</strong><span class="mono">read + propose</span></div>
-          </div>
-          <div class="agent-row">
-            <span class="agent-logo"><img src="assets/logos/opencode.svg" alt=""></span>
-            <div><strong>opencode</strong><span class="mono">read + propose</span></div>
-          </div>
-          <div class="agent-row">
-            <span class="agent-logo"><img src="assets/logos/workbuddy.svg" alt=""></span>
-            <div><strong>WorkBuddy</strong><span class="mono">read + propose</span></div>
+          <div class="cmp cmp--with">
+            <p class="cmp-k mono">With GSC</p>
+            <ul class="ech ech--joined">
+              <li><span class="ech-n mono">A</span></li>
+              <li><span class="ech-n mono">B</span></li>
+              <li><span class="ech-n mono">C</span></li>
+            </ul>
+            <p class="cmp-base">Context Foundation</p>
+            <p class="cmp-props mono">Persistent · Structured · Connected · Accessible</p>
+            <p class="cmp-d">建立在同一层会持续积累的 Context 上。</p>
           </div>
         </div>
 
-        <svg class="agent-links" viewBox="0 0 360 420" fill="none" preserveAspectRatio="none" aria-hidden="true">
-          <g stroke="#C4C4BC" stroke-width="1">
-            <path d="M0 62 C120 62 120 210 236 210"/>
-            <path d="M0 210 L236 210"/>
-            <path d="M0 358 C120 358 120 210 236 210"/>
-          </g>
-          <g stroke="#536FE8" stroke-width="1">
-            <path d="M236 210 C280 210 320 210 360 210"/>
-          </g>
-          <circle cx="236" cy="210" r="3" fill="#536FE8"/>
-        </svg>
+        <ol class="ladder">
+          <li>
+            <span class="ladder-i mono">01</span>
+            <p class="ladder-en">Continuity</p>
+            <h3 class="ladder-t">从一次任务，到一个长期项目</h3>
+            <p class="ladder-d">过去的决定、材料、取舍和失败，都能成为下一次工作的起点。Agent 的时间尺度不再是一次对话。</p>
+          </li>
+          <li>
+            <span class="ladder-i mono">02</span>
+            <p class="ladder-en">Accumulation</p>
+            <h3 class="ladder-t">从重复劳动，到复利</h3>
+            <p class="ladder-d">被整理和确认过的信息留得下来，下一次从这里继续，而不是每次从零开始。</p>
+          </li>
+          <li>
+            <span class="ladder-i mono">03</span>
+            <p class="ladder-en">Coordination</p>
+            <h3 class="ladder-t">从孤立 Agent，到协同</h3>
+            <p class="ladder-d">研究、编码、规划的 Agent 各做各的事，但读的是同一份项目背景、约束和已有成果。</p>
+          </li>
+          <li>
+            <span class="ladder-i mono">04</span>
+            <p class="ladder-en">Capability Expansion</p>
+            <h3 class="ladder-t">从单个 Agent 的能力，到系统能力</h3>
+            <p class="ladder-d">GSC 不会让模型本身变聪明。它改变的是 Agent 能拿到多少信息、工作能延续多久、有几个 Agent 能一起干。</p>
+          </li>
+          <li>
+            <span class="ladder-i mono">05</span>
+            <p class="ladder-en">Human Augmentation</p>
+            <h3 class="ladder-t">从使用 AI，到扩展人的能力</h3>
+            <p class="ladder-d">不用每次都重新解释目标、背景和工作方式。人把精力放回探索、判断和决策。</p>
+          </li>
+        </ol>
 
-        <div class="context-disc">
-          <span class="mono">ONE FIELD</span>
-          <strong>context</strong>
-          <span class="mono disc-meta">61 members · 23 sources</span>
+        <div class="caveat">
+          <p class="caveat-k mono">界限</p>
+          <p class="caveat-d">Context 攒得多，不等于智能自己会长。信息质量、结构是否准确、时效、权限，以及 Agent 用不用得上，决定最终效果。这些正是 GSC 要解决的技术问题。</p>
         </div>
+      </section>
+
+      <!-- ─────────── F · 如何运作 ─────────── -->
+      <section class="section" id="how">
+        <header class="section-head">
+          <p class="eyebrow">05 / HOW IT WORKS</p>
+          <h2 class="h2">信息进入 GSC，<br>Context 在其中形成。</h2>
+        </header>
+
+        <div class="how-grid">
+          <div class="how-copy">
+            <div class="prose prose--tight">
+              <p>GSC 不试图把所有信息变成一段摘要。它保留信息的来源与关系，并在此基础上组织 Context。</p>
+              <p>需要使用时，再把相关部分提供给对应的 Agent。</p>
+            </div>
+
+            <ol class="stages">
+              <li>
+                <span class="mono">01 — Capture</span>
+                <h3>引入信息</h3>
+                <p>从工作发生的地方取回，不再手动维护一个库。</p>
+              </li>
+              <li>
+                <span class="mono">02 — Organize</span>
+                <h3>组织 Context</h3>
+                <p>整理成 Context，连上关系，记下来源。</p>
+              </li>
+              <li>
+                <span class="mono">03 — Retrieve &amp; Share</span>
+                <h3>按需取用并共享</h3>
+                <p>按需取出，在授权范围内交给已连接的系统。</p>
+              </li>
+            </ol>
+          </div>
+
+          <div class="how-visual">
+            <div class="rail" aria-hidden="true">
+              <p class="rail-k mono">概念示意 · 数据流</p>
+              <ol>
+                <li><span class="rail-n">Information Sources</span><span class="rail-d mono">对话 · 文档 · 代码</span></li>
+                <li><span class="rail-n">Context</span><span class="rail-d mono">按主题聚到一起</span></li>
+                <li><span class="rail-n">Relationships</span><span class="rail-d mono">材料之间的边</span></li>
+                <li><span class="rail-n">Evidence</span><span class="rail-d mono">出处与原文位置</span></li>
+                <li><span class="rail-n">Agent Access</span><span class="rail-d mono">授权范围内的读取</span></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <p class="section-note">不是让 Agent 记住更多，而是让它们能够使用已经存在的 Context。</p>
+      </section>
+
+      <!-- ─────────── F · 工作空间 ─────────── -->
+      <section class="section" id="where">
+        <header class="section-head">
+          <p class="eyebrow">06 / THE WORKSPACE</p>
+          <h2 class="h2">Context 不应该<br>是一个黑箱。</h2>
+        </header>
+
+        <p class="lede">信息从哪里来、怎么被组织、正被哪些 Context 用到，都能看见，而不是交给一个查不了的系统。</p>
+
+        <ul class="views">
+          <li class="view">
+            <button type="button" class="shot" data-src="assets/product/01-clusters.jpg" aria-label="放大：Contexts">
+              <span class="shot-chrome" aria-hidden="true"><i></i><i></i><i></i><span class="mono">contexts</span></span>
+              <img src="assets/product/01-clusters.jpg" alt="Contexts 视图：按项目分组的 Context 卡片" width="1920" height="1270">
+            </button>
+            <p class="view-cap mono">Context Overview</p>
+            <h3 class="view-t">Contexts</h3>
+            <p class="view-d">按主题、项目或用途组织信息。</p>
+          </li>
+          <li class="view">
+            <button type="button" class="shot" data-src="assets/product/02-overview.png" aria-label="放大：Sources">
+              <span class="shot-chrome" aria-hidden="true"><i></i><i></i><i></i><span class="mono">overview</span></span>
+              <img src="assets/product/02-overview.png" alt="工作空间总览：入口、最近材料与待确认项" width="2068" height="1366">
+            </button>
+            <p class="view-cap mono">Source Explorer</p>
+            <h3 class="view-t">Sources</h3>
+            <p class="view-d">查看信息的原始来源与引用位置。</p>
+          </li>
+          <li class="view">
+            <div class="mini" aria-hidden="true">
+              <p class="mini-k mono">Personal Model · 示意</p>
+              <ul>
+                <li><span>目标</span><b>把 GSC 做成基础设施</b></li>
+                <li><span>偏好</span><b>先看依据，再看结论</b></li>
+                <li><span>边界</span><b>不替我做决定</b></li>
+                <li><span>依据</span><b>每条都能回到原文</b></li>
+              </ul>
+            </div>
+            <p class="view-cap mono">Personal Model</p>
+            <h3 class="view-t">Personal Model</h3>
+            <p class="view-d">看这份理解，直接改掉不对的。</p>
+          </li>
+          <li class="view">
+            <div class="mini" aria-hidden="true">
+              <p class="mini-k mono">Agent Access · 示意</p>
+              <ul>
+                <li><span>Codex</span><b>读 5 个 Context · 可提提案</b></li>
+                <li><span>opencode</span><b>读 2 个 Context</b></li>
+                <li><span>Claude Code</span><b>只读</b></li>
+                <li><span>待接入</span><b>新 Agent 走同一份配置</b></li>
+              </ul>
+            </div>
+            <p class="view-cap mono">Agent Access</p>
+            <h3 class="view-t">Agents &amp; Access</h3>
+            <p class="view-d">每个 Agent 能读到哪一部分。</p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ─────────── G · 接入 ─────────── -->
+      <section class="section" id="who">
+        <header class="section-head">
+          <p class="eyebrow">07 / INTEGRATIONS</p>
+          <h2 class="h2">连接你正在<br>使用的 Agent。</h2>
+        </header>
+
+        <p class="lede">不用换工作环境。支持的 Agent 和应用通过统一的接入方式，读同一个 GSC。</p>
+
+        <ul class="card-row">
+          <li class="card">
+            <h3 class="card-title">MCP</h3>
+            <p class="card-desc">通过 MCP，把 GSC 接入支持 MCP 的 Agent。</p>
+            <div class="paper" aria-hidden="true">
+              <div class="paper-bar"><i></i><i></i><i></i><span class="mono">mcp.json</span></div>
+              <div class="paper-body">
+              <p class="paper-line"><span class="paper-dim">{</span></p>
+              <p class="paper-line">&nbsp;&nbsp;<span class="paper-key">"gsc"</span>: { <span class="paper-key">"command"</span>: <span class="paper-val">"npx"</span> }</p>
+              <p class="paper-line"><span class="paper-dim">}</span> <span class="paper-more">…</span></p>
+              <p class="paper-line paper-gap"><span class="paper-dim">$</span> gsc init <span class="paper-val">--host</span> codex</p>
+              <p class="paper-line"><span class="paper-ok">✓</span> 11 tools registered</p>
+              <p class="paper-line"><span class="paper-ok">✓</span> write mode: proposal only</p>
+              </div>
+            </div>
+          </li>
+          <li class="card">
+            <h3 class="card-title">HTTP API</h3>
+            <p class="card-desc">通过 HTTP API，把 Context 集成到你自己的系统。</p>
+            <div class="paper" aria-hidden="true">
+              <div class="paper-bar"><i></i><i></i><i></i><span class="mono">api.md</span></div>
+              <div class="paper-body">
+              <p class="paper-line"><span class="paper-method">GET</span> /api/v1/items</p>
+              <p class="paper-line"><span class="paper-method">GET</span> /api/v1/clusters</p>
+              <p class="paper-line"><span class="paper-method paper-method--post">POST</span> /api/v1/proposals <span class="paper-more">…</span></p>
+              <p class="paper-line paper-gap"><span class="paper-dim">200</span> 61 items · 5 clusters</p>
+              <p class="paper-line"><span class="paper-dim">401</span> <span class="paper-val">token required</span></p>
+              </div>
+            </div>
+          </li>
+          <li class="card">
+            <h3 class="card-title">CLI &amp; Tools</h3>
+            <p class="card-desc">在终端与自动化里用 GSC：收尾推一条，开工读回来。</p>
+            <div class="paper" aria-hidden="true">
+              <div class="paper-bar"><i></i><i></i><i></i><span class="mono">sync.sh</span></div>
+              <div class="paper-body">
+              <p class="paper-line"><span class="paper-dim"># 收尾</span></p>
+              <p class="paper-line">gsc sync-context <span class="paper-val">--context</span> ctx_7f3</p>
+              <p class="paper-line"><span class="paper-dim"># 开工</span> <span class="paper-more">…</span></p>
+              <p class="paper-line paper-gap"><span class="paper-ok">✓</span> 已推送 3 条 · 12:04</p>
+              <p class="paper-line"><span class="paper-ok">✓</span> 下次开工读回来</p>
+              </div>
+            </div>
+          </li>
+        </ul>
+
+        <p class="section-note">一个基础，多种接入方式。</p>
+      </section>
+
+      <!-- ─────────── H · 收束 ─────────── -->
+      <section class="closing" id="close">
+        <div class="section-head section-head--center">
+          <p class="eyebrow">08 / GET STARTED</p>
+          <h2 class="closing-title">为你的信息，<br>建立一层共同的基础。</h2>
+          <p class="section-sub">从你已经拥有的信息开始。逐步建立 Context，让它在你的工作与 Agent 之间持续发挥作用。</p>
+        </div>
+
+        <div class="close-actions">
+          <a class="btn btn--solid" href="#close">开始使用 <span aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="#how">查看文档</a>
+        </div>
+
+        <p class="close-state mono">GSC · Global Shared Context · Context should outlive conversations.</p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-brand">
+        <img src="assets/gsc-logo.svg" alt="GSC" class="footer-logo">
+        <p class="mono">Global Shared Context</p>
       </div>
-      <p class="exp-note">你的人和世界，只描述一次。</p>
-    </div>
-  </section>
+      <nav class="footer-nav mono" aria-label="页脚导航">
+        <a href="#problem">为什么需要</a>
+        <a href="#infra">基础设施</a>
+        <a href="#value">为什么重要</a>
+        <a href="#how">如何运作</a>
+        <a href="#where">工作空间</a>
+        <a href="#who">接入</a>
+      </nav>
+      <p class="footer-meta mono">一个为人类与 Agent 共享的 Context Foundation。<br>© 2026 GSC</p>
+    </footer>
 
-  <!-- ───────────── INTEGRATION STACK ───────────── -->
-  <section class="stack sheet" id="stack" aria-labelledby="stack-title" data-section="05 / INTEGRATION">
-    <div class="stack-head">
-      <p class="eyebrow">Agent-side Integration Stack</p>
-      <h2 id="stack-title">接一次。<br>之后不用管它。</h2>
-      <p class="stack-sub">MCP、命令行、HTTP、宿主插件。挑你的 Agent 已经会的那种，数据不用搬。点左边看它怎么接。</p>
-    </div>
-
-    <div class="integration">
-      <svg class="integration-map" viewBox="0 0 640 500" role="group" aria-label="四种接入方式">
-        <g class="int-links" aria-hidden="true">
-          <path data-for="mcp"     d="M172 66  C300 66 330 250 404 250"/>
-          <path data-for="cli"     d="M172 188 C300 188 330 250 404 250"/>
-          <path data-for="http"    d="M172 312 C300 312 330 250 404 250"/>
-          <path data-for="hosts"   d="M172 434 C300 434 330 250 404 250"/>
-        </g>
-
-        <circle class="int-core" cx="505" cy="250" r="94"/>
-        <text class="int-core-label" x="505" y="242" text-anchor="middle">GSC</text>
-        <text class="int-core-meta" x="505" y="266" text-anchor="middle">one context</text>
-
-        <g class="int-node is-on" data-int="mcp" role="button" tabindex="0" aria-pressed="true">
-          <circle class="int-dot" cx="26" cy="66" r="8"/>
-          <text class="int-name" x="50" y="62">MCP</text>
-          <text class="int-meta" x="50" y="80">stdio · 11 tools</text>
-        </g>
-        <g class="int-node" data-int="cli" role="button" tabindex="0" aria-pressed="false">
-          <circle class="int-dot" cx="26" cy="188" r="8"/>
-          <text class="int-name" x="50" y="184">CLI</text>
-          <text class="int-meta" x="50" y="202">init · link · doctor</text>
-        </g>
-        <g class="int-node" data-int="http" role="button" tabindex="0" aria-pressed="false">
-          <circle class="int-dot" cx="26" cy="312" r="8"/>
-          <text class="int-name" x="50" y="308">HTTP API</text>
-          <text class="int-meta" x="50" y="326">Bearer · v1</text>
-        </g>
-        <g class="int-node" data-int="hosts" role="button" tabindex="0" aria-pressed="false">
-          <circle class="int-dot" cx="26" cy="434" r="8"/>
-          <text class="int-name" x="50" y="430">宿主插件</text>
-          <text class="int-meta" x="50" y="448">4 hosts</text>
-        </g>
-      </svg>
-
-      <div class="integration-panel">
-        <p class="mono int-kind" id="int-kind">MCP / stdio</p>
-        <h3 id="int-title">一条命令，写进宿主配置</h3>
-        <p id="int-desc">重启之后 11 个工具就能用：搜索、取条目、读画像、看变更。写入只产生提案，等你确认。</p>
-        <p class="int-cmd mono" id="int-cmd">npx gsc init --host=codex</p>
-        <p class="int-foot mono" id="int-foot">本机：npm run api → 127.0.0.1:8788</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ───────────── CLUSTER 接力 ───────────── -->
-  <section class="statement statement--tight sheet" id="relay" aria-labelledby="relay-title" data-section="08 / HANDOFF">
-    <div class="statement-top mono">
-      <span>The Cluster — 接力</span>
-      <span class="statement-mark">Example Project</span>
-    </div>
-    <h2 class="statement-type statement-type--m" id="relay-title">一个伟大的项目<br>应该如何接力？</h2>
-    <div class="statement-foot">
-      <p class="statement-sub">GSC 给出了答案。</p>
-      <p class="statement-lede">研究 Agent 把论文和出处留在项目里。规划 Agent 打开就看到，接着写路线。编码 Agent 再打开，先看路线和已经踩过的坑。</p>
-    </div>
-  </section>
-
-  <section class="relay sheet" id="relay-card" aria-label="接力示例" data-section="08 / HANDOFF">
-    <p class="eyebrow relay-kicker">The handoff / 四段接力</p>
-    <article class="cluster-card">
-      <header class="cluster-head">
-        <span class="chip mono">Example Project</span>
-        <h3>Building a new AI system</h3>
-        <p>A project that evolves across agents and sessions.</p>
-        <dl class="cluster-meta mono">
-          <div><dt>status</dt><dd>Validating</dd></div>
-          <div><dt>sources</dt><dd>23</dd></div>
-          <div><dt>members</dt><dd>61</dd></div>
-          <div><dt>updated</dt><dd>2h ago</dd></div>
-        </dl>
-      </header>
-
-      <ol class="relay-steps" id="relay-steps">
-        <li class="is-active">
-          <button type="button" aria-expanded="true">
-            <span class="mono">01</span>
-            <span class="relay-step-body"><strong>Research Agent</strong><span>完成相关论文研究，产生 Research Findings 和来源引用。</span></span>
-          </button>
-        </li>
-        <li>
-          <button type="button" aria-expanded="false">
-            <span class="mono">02</span>
-            <span class="relay-step-body"><strong>Planning Agent</strong><span>获取研究成果，形成技术路线和待解决问题。</span></span>
-          </button>
-        </li>
-        <li>
-          <button type="button" aria-expanded="false">
-            <span class="mono">03</span>
-            <span class="relay-step-body"><strong>Coding Agent</strong><span>读取项目 Context，理解已有架构与技术决策，开始实现。</span></span>
-          </button>
-        </li>
-        <li>
-          <button type="button" aria-expanded="false">
-            <span class="mono">04</span>
-            <span class="relay-step-body"><strong>GSC</strong><span>持续维护项目 Context、来源、版本和 Agent 产生的变更。</span></span>
-          </button>
-        </li>
-      </ol>
-
-      <div class="relay-detail" id="relay-detail" aria-live="polite">
-        <div><span class="mono">reads</span><p id="relay-reads">6 篇论文 · 4 条上下文</p></div>
-        <div><span class="mono">writes</span><p id="relay-writes">findings / f1 · 12 条来源引用</p></div>
-        <div><span class="mono">lands as</span><p id="relay-lands">提案 · 人确认后生效</p></div>
-      </div>
-
-      <p class="relay-close">The project continues. The context stays.
-        <span>Agents may change. The project's context does not have to start over.</span>
-      </p>
-    </article>
-  </section>
-
-  <!-- ───────────── RESEARCH ATLAS ───────────── -->
-  <section class="atlas sheet" id="atlas" aria-labelledby="atlas-title" data-section="07 / ATLAS">
-    <div class="atlas-head">
-      <p class="eyebrow">Research Atlas</p>
-      <h2 id="atlas-title">A living research atlas.</h2>
-      <p class="atlas-sub">研究集群不是文件夹，是一片还在生长的知识领土。点一个集群，看它现在走到哪。</p>
-    </div>
-
-    <div class="atlas-map" id="atlas-map">
-      <svg class="atlas-base" viewBox="0 0 1200 520" fill="none" preserveAspectRatio="none" aria-hidden="true">
-        <g stroke="#E6E6E2" stroke-width="1">
-          <path d="M0 130H1200M0 260H1200M0 390H1200M200 0V520M400 0V520M600 0V520M800 0V520M1000 0V520M1200 0V520"/>
-        </g>
-        <g class="atlas-links" stroke="#C6C6BE" stroke-width="1" stroke-dasharray="2 5">
-          <path d="M300 165 C450 150 620 135 745 120"/>
-          <path d="M290 320 C290 280 296 250 300 215"/>
-          <path d="M600 380 C650 372 690 360 725 344"/>
-          <path d="M790 300 C850 260 900 220 950 180"/>
-        </g>
-        <g stroke="#C9C9C1" stroke-width="1">
-          <path d="M18 0V18M0 18H18"/><path d="M1182 0V18M1200 18H1182"/>
-          <path d="M18 520V502M0 502H18"/><path d="M1182 520V502M1200 502H1182"/>
-        </g>
-      </svg>
-
-      <span class="atlas-axis mono">ATLAS / 06 CLUSTERS</span>
-      <span class="atlas-axis atlas-axis--br mono">UPDATED 2026-12</span>
-
-      <button type="button" class="atlas-node" style="--x:26%;--y:32%;--d:112px" data-name="Context Field" data-status="Validating" data-questions="12" data-updated="2 天前" data-note="场的四态与稳定收敛条件">
-        <span class="atlas-dot"></span><span class="atlas-label"><span class="atlas-name">Context Field</span><span class="atlas-status mono">Validating · 12</span></span>
-      </button>
-      <button type="button" class="atlas-node" style="--x:61%;--y:24%;--d:126px" data-name="Information Provenance" data-status="Established" data-questions="15" data-updated="3 周前" data-note="原文保留与来源追溯的最小充分集">
-        <span class="atlas-dot"></span><span class="atlas-label"><span class="atlas-name">Information Provenance</span><span class="atlas-status mono">Established · 15</span></span>
-      </button>
-      <button type="button" class="atlas-node" style="--x:19%;--y:70%;--d:96px" data-name="Agent Memory" data-status="Investigating" data-questions="9" data-updated="5 天前" data-note="跨会话记忆的读取面与裁剪">
-        <span class="atlas-dot"></span><span class="atlas-label"><span class="atlas-name">Agent Memory</span><span class="atlas-status mono">Investigating · 9</span></span>
-      </button>
-      <button type="button" class="atlas-node" style="--x:49%;--y:76%;--d:108px" data-name="Human–Agent Handoff" data-status="Experimenting" data-questions="11" data-updated="今天" data-note="项目在角色之间的交接协议">
-        <span class="atlas-dot"></span><span class="atlas-label"><span class="atlas-name">Human–Agent Handoff</span><span class="atlas-status mono">Experimenting · 11</span></span>
-      </button>
-      <button type="button" class="atlas-node" style="--x:79%;--y:60%;--d:88px" data-name="Shared Identity" data-status="Exploring" data-questions="7" data-updated="6 天前" data-note="一份身份，多个业务系统">
-        <span class="atlas-dot"></span><span class="atlas-label"><span class="atlas-name">Shared Identity</span><span class="atlas-status mono">Exploring · 7</span></span>
-      </button>
-      <button type="button" class="atlas-node atlas-node--minor" style="--x:88%;--y:80%;--d:78px" data-name="Local-first Storage" data-status="Exploring" data-questions="5" data-updated="1 周前" data-note="单机可跑，云端同构">
-        <span class="atlas-dot"></span><span class="atlas-label"><span class="atlas-name">Local-first Storage</span><span class="atlas-status mono">Exploring · 5</span></span>
-      </button>
-    </div>
-
-    <div class="atlas-readout" id="atlas-readout" aria-live="polite">
-      <span class="mono" id="atlas-readout-name">Context Field</span>
-      <span class="mono" id="atlas-readout-status">Validating</span>
-      <span class="mono" id="atlas-readout-q">12 个问题</span>
-      <span class="mono" id="atlas-readout-time">更新于 2 天前</span>
-      <p id="atlas-readout-note">场的四态与稳定收敛条件</p>
-    </div>
-  </section>
-
-  <!-- ───────────── CLOSING ───────────── -->
-  <section class="closing sheet" id="closing" aria-labelledby="closing-title" data-section="08 / CLOSING" data-dark="true">
-    <div class="closing-inner">
-      <p class="eyebrow">The point</p>
-      <h2 id="closing-title">Give Intelligence<br>a Shared Context.</h2>
-      <p class="closing-zh">给智能，一份共同的上下文。</p>
-      <p class="closing-body">GSC 可以在本机跑起来。装好，接上一个 Agent，它就开始记住——你换模型、换工具、换会话，它都还在。</p>
-      <div class="closing-actions">
-        <a class="btn btn-light" href="#stack">开始使用 <span aria-hidden="true">↗</span></a>
-        <a class="link-arrow link-arrow--light" href="#pivot">再看一遍它怎么运转 <span aria-hidden="true">↓</span></a>
-      </div>
-    </div>
-    <div class="closing-foot mono">
-      <span>Global Shared Context</span>
-      <span>Preserve before interpreting</span>
-      <span>2026</span>
-    </div>
-  </section>
-
-</main>
-
-<nav class="layers" aria-label="页面层级">
-  <a href="#hero" data-layer><i></i><span class="mono">首屏</span></a>
-  <a href="#lead" data-layer><i></i><span class="mono">统领</span></a>
-  <a href="#pivot" data-layer><i></i><span class="mono">四态</span></a>
-  <a href="#preview" data-layer><i></i><span class="mono">界面</span></a>
-  <a href="#problem" data-layer><i></i><span class="mono">问题</span></a>
-  <a href="#idea" data-layer><i></i><span class="mono">想法</span></a>
-  <a href="#infrastructure" data-layer><i></i><span class="mono">设施</span></a>
-  <a href="#experience" data-layer><i></i><span class="mono">Agent</span></a>
-  <a href="#stack" data-layer><i></i><span class="mono">接入</span></a>
-  <a href="#relay" data-layer><i></i><span class="mono">接力</span></a>
-  <a href="#atlas" data-layer><i></i><span class="mono">图集</span></a>
-  <a href="#closing" data-layer><i></i><span class="mono">收束</span></a>
-</nav>
-
-<footer class="footer">
-  <div class="footer-brand">
-    <img src="assets/gsc-logo.svg" alt="GSC" class="footer-logo">
-    <p class="mono">Context Infrastructure<br>for humans and agents.</p>
   </div>
-  <nav class="footer-nav mono" aria-label="页脚导航">
-    <a href="#problem">问题</a>
-    <a href="#infrastructure">基础设施</a>
-    <a href="#experience">Agent</a>
-    <a href="#relay">接力</a>
-    <a href="#atlas">研究</a>
-  </nav>
-  <div class="footer-meta mono">
-    <span>© 2026 GSC</span>
-  </div>
-</footer>
+</div>
 
-<script src="field.js" defer></script>
+<div class="lightbox" id="lightbox" hidden>
+  <button type="button" class="lightbox-close mono" id="lightbox-close">关闭 ✕</button>
+  <img id="lightbox-img" alt="">
+</div>
+
+<script src="field.js"></script>
 </body>
 </html>
